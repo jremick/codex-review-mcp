@@ -140,6 +140,8 @@ What Anthropic's documentation says (checked October 2026):
 
 ## How it works and safety
 
+If you suspect a security issue, follow the [private reporting instructions](https://github.com/jremick/codex-review-mcp/blob/main/SECURITY.md).
+
 - Each call runs `codex exec --skip-git-repo-check --sandbox read-only --ephemeral` in a fresh, empty temporary folder. That folder is deleted afterwards, along with the answer file Codex writes there (`--output-last-message`). The prompt tells ChatGPT not to run commands or edit files, and your editor instructions are included in the prompt text, so Codex doesn't need to open any files.
 - The document goes to Codex on **stdin**, never on the command line. Processes start **without a shell**, so document text can't be interpreted as commands. On Windows, the server runs the `codex.exe` that npm installs behind its `codex.cmd` wrapper. If it can't find that file, it falls back to `cmd.exe` with only fixed, validated arguments.
 - `--ephemeral` means Codex doesn't save the session on disk. OpenAI still receives and processes the content.
