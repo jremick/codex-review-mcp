@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -46,6 +46,10 @@ test("zod 4 tool schemas stay objects, and empty required strings are rejected",
 test("lists the tools and the paper prompt; reviews via MCP", async () => {
   const c = await connect();
   try {
+    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
+    assert.equal(manifest.version, pkg.version);
+    assert.equal(c.getServerVersion()?.version, pkg.version);
     const names = (await c.listTools()).tools.map((t) => t.name).sort();
     assert.deepEqual(names, ["chatgpt_ask", "chatgpt_check", "chatgpt_result", "chatgpt_review"]);
     assert.deepEqual((await c.listPrompts()).prompts.map((p) => p.name), ["write_paper"]);
