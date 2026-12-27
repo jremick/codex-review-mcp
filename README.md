@@ -172,6 +172,6 @@ npm run e2e         # real review through your logged-in codex
 npm run pack:mcpb   # builds codex-review-mcp.mcpb
 ```
 
-CI runs the tests on Ubuntu, macOS and Windows. Pushing a `v*` tag builds the `.mcpb` and attaches it to a GitHub release.
+CI runs the tests and packages the extension with Node.js 20 and 26 on Ubuntu, macOS and Windows. Pushing a `v*` tag builds the `.mcpb` with Node.js 26 and attaches it to a GitHub release.
 
 MIT licence.
